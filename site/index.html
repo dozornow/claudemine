@@ -216,6 +216,7 @@
       .shot-card img {
         display: block;
         width: 100%;
+        height: auto;
         aspect-ratio: 16 / 10;
         object-fit: cover;
         object-position: top center;
@@ -234,7 +235,7 @@
         grid-column: 1 / -1;
       }
       .shot-card.wide img {
-        aspect-ratio: 1296 / 500;
+        aspect-ratio: auto;
       }
       .lightbox {
         position: fixed;
@@ -362,9 +363,6 @@
         }
         .gallery {
           grid-template-columns: 1fr;
-        }
-        .shot-card.wide img {
-          aspect-ratio: 16 / 10;
         }
       }
     </style>
