@@ -271,7 +271,7 @@ export default function Mods(): JSX.Element {
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-sm font-medium text-on-surface">{m.name}</div>
                     <div className="truncate text-[11px] text-on-surface-variant">
-                      {m.versionNumber} · {m.source === 'modrinth' ? 'Modrinth' : m.source === 'manual' ? 'Вручную' : 'CurseForge'}
+                      {m.versionNumber} · {m.source === 'modrinth' ? 'Modrinth' : m.source === 'local' ? 'Локально' : m.source === 'manual' ? 'Вручную' : 'CurseForge'}
                     </div>
                   </div>
                   <Switch

@@ -33,7 +33,7 @@ export interface InstalledMod {
   /** Modrinth version id or CurseForge file id. */
   versionId: string
   versionNumber: string
-  source: 'modrinth' | 'curseforge' | 'manual'
+  source: 'modrinth' | 'curseforge' | 'manual' | 'local'
   projectId?: string
   iconUrl?: string
   enabled: boolean
