@@ -1,0 +1,294 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================================
+   CLAUDEMINE — Material 3 Expressive design tokens
+   Colors are stored as raw HSL triplets so Tailwind can apply alpha.
+   ========================================================================= */
+
+:root,
+.dark {
+  --accent-h: 265;
+  --accent-c: 78%;
+
+  /* Primary (accent) */
+  --md-primary: var(--accent-h) var(--accent-c) 76%;
+  --md-on-primary: var(--accent-h) 60% 14%;
+  --md-primary-container: var(--accent-h) 42% 34%;
+  --md-on-primary-container: var(--accent-h) 92% 93%;
+  --md-primary-fixed: var(--accent-h) 90% 90%;
+
+  /* Secondary (blue-cyan) */
+  --md-secondary: 215 70% 74%;
+  --md-on-secondary: 215 50% 14%;
+  --md-secondary-container: 215 38% 32%;
+  --md-on-secondary-container: 215 90% 92%;
+
+  /* Tertiary */
+  --md-tertiary: 300 55% 76%;
+  --md-tertiary-container: 300 34% 34%;
+  --md-on-tertiary-container: 300 90% 93%;
+
+  /* Error */
+  --md-error: 6 84% 74%;
+  --md-on-error: 6 60% 14%;
+  --md-error-container: 6 40% 32%;
+  --md-on-error-container: 6 90% 92%;
+
+  /* Surfaces (dark, slightly violet-tinted neutral) */
+  --md-surface: 264 14% 8%;
+  --md-surface-dim: 264 14% 6%;
+  --md-surface-bright: 264 12% 20%;
+  --md-surface-variant: 264 12% 24%;
+  --md-on-surface: 264 12% 93%;
+  --md-on-surface-variant: 264 10% 76%;
+  --md-outline: 264 8% 52%;
+  --md-outline-variant: 264 10% 30%;
+
+  --md-surface-container-lowest: 264 16% 6%;
+  --md-surface-container-low: 264 14% 11%;
+  --md-surface-container: 264 14% 13%;
+  --md-surface-container-high: 264 13% 17%;
+  --md-surface-container-highest: 264 12% 21%;
+
+  --md-inverse-surface: 264 10% 92%;
+  --md-inverse-on-surface: 264 14% 12%;
+
+  --glass-bg: 264 16% 12%;
+  --glass-border: 264 14% 26%;
+  --shadow-color: 264 40% 3%;
+}
+
+.light {
+  --accent-h: 265;
+  --accent-c: 62%;
+
+  --md-primary: var(--accent-h) 55% 42%;
+  --md-on-primary: var(--accent-h) 30% 98%;
+  --md-primary-container: var(--accent-h) 90% 92%;
+  --md-on-primary-container: var(--accent-h) 60% 18%;
+  --md-primary-fixed: var(--accent-h) 70% 88%;
+
+  --md-secondary: 215 52% 44%;
+  --md-on-secondary: 215 30% 98%;
+  --md-secondary-container: 215 84% 92%;
+  --md-on-secondary-container: 215 60% 18%;
+
+  --md-tertiary: 300 42% 46%;
+  --md-tertiary-container: 300 80% 93%;
+  --md-on-tertiary-container: 300 55% 20%;
+
+  --md-error: 6 70% 44%;
+  --md-on-error: 0 0% 100%;
+  --md-error-container: 6 90% 92%;
+  --md-on-error-container: 6 60% 20%;
+
+  --md-surface: 264 40% 98%;
+  --md-surface-dim: 264 24% 90%;
+  --md-surface-bright: 264 40% 99%;
+  --md-surface-variant: 264 24% 90%;
+  --md-on-surface: 264 20% 12%;
+  --md-on-surface-variant: 264 12% 34%;
+  --md-outline: 264 8% 48%;
+  --md-outline-variant: 264 14% 82%;
+
+  --md-surface-container-lowest: 0 0% 100%;
+  --md-surface-container-low: 264 40% 97%;
+  --md-surface-container: 264 34% 94%;
+  --md-surface-container-high: 264 30% 91%;
+  --md-surface-container-highest: 264 26% 88%;
+
+  --md-inverse-surface: 264 16% 16%;
+  --md-inverse-on-surface: 264 30% 95%;
+
+  --glass-bg: 0 0% 100%;
+  --glass-border: 264 20% 84%;
+  --shadow-color: 264 30% 60%;
+}
+
+/* Graphite / gray theme: neutral surfaces, accent still drives the primary */
+.gray {
+  --accent-h: 265;
+  --accent-c: 72%;
+
+  --md-primary: var(--accent-h) var(--accent-c) 78%;
+  --md-on-primary: var(--accent-h) 50% 14%;
+  --md-primary-container: var(--accent-h) 30% 34%;
+  --md-on-primary-container: var(--accent-h) 80% 93%;
+  --md-primary-fixed: var(--accent-h) 80% 90%;
+
+  --md-secondary: 220 8% 76%;
+  --md-on-secondary: 220 6% 14%;
+  --md-secondary-container: 220 6% 30%;
+  --md-on-secondary-container: 220 8% 92%;
+
+  --md-tertiary: 220 6% 78%;
+  --md-tertiary-container: 220 6% 32%;
+  --md-on-tertiary-container: 220 8% 92%;
+
+  --md-error: 6 72% 72%;
+  --md-on-error: 6 60% 14%;
+  --md-error-container: 6 32% 32%;
+  --md-on-error-container: 6 82% 92%;
+
+  --md-surface: 220 6% 11%;
+  --md-surface-dim: 220 6% 8%;
+  --md-surface-bright: 220 5% 22%;
+  --md-surface-variant: 220 5% 26%;
+  --md-on-surface: 220 8% 93%;
+  --md-on-surface-variant: 220 6% 72%;
+  --md-outline: 220 5% 50%;
+  --md-outline-variant: 220 5% 30%;
+
+  --md-surface-container-lowest: 220 6% 8%;
+  --md-surface-container-low: 220 6% 14%;
+  --md-surface-container: 220 6% 16%;
+  --md-surface-container-high: 220 5% 20%;
+  --md-surface-container-highest: 220 5% 24%;
+
+  --md-inverse-surface: 220 6% 92%;
+  --md-inverse-on-surface: 220 6% 14%;
+
+  --glass-bg: 220 6% 15%;
+  --glass-border: 220 6% 28%;
+  --shadow-color: 220 20% 3%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: hsl(var(--md-surface));
+  color: hsl(var(--md-on-surface));
+  font-family: 'Inter Variable', Inter, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--md-outline-variant) / 0.6);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--md-outline) / 0.8);
+  background-clip: content-box;
+}
+
+@layer components {
+  /* ---- Surfaces ---- */
+  .m3-card {
+    @apply rounded-m3-md bg-surface-container border border-outline-variant/40 transition-all duration-300 ease-m3-standard;
+  }
+  .m3-card-elevated {
+    @apply m3-card shadow-lg;
+    box-shadow: 0 1px 2px hsl(var(--shadow-color) / 0.3), 0 8px 32px -8px hsl(var(--shadow-color) / 0.45);
+  }
+  .m3-glass {
+    background: hsl(var(--glass-bg) / 0.72);
+    border: 1px solid hsl(var(--glass-border) / 0.55);
+    backdrop-filter: blur(20px) saturate(140%);
+  }
+  .m3-glass-strong {
+    background: hsl(var(--glass-bg) / 0.86);
+    border: 1px solid hsl(var(--glass-border) / 0.7);
+    backdrop-filter: blur(28px) saturate(150%);
+  }
+
+  /* ---- Typography scale ---- */
+  .m3-display {
+    @apply font-display font-semibold tracking-tight;
+  }
+  .m3-title-lg {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+  .m3-title-md {
+    @apply text-lg font-semibold;
+  }
+  .m3-label {
+    @apply text-xs font-medium uppercase tracking-wider text-on-surface-variant;
+  }
+
+  /* ---- Focus ring ---- */
+  .m3-focus {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-surface;
+  }
+
+  .m3-scroll {
+    @apply overflow-y-auto overscroll-contain;
+  }
+
+  .m3-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--md-surface-container-high)) 0%,
+      hsl(var(--md-surface-container-highest)) 50%,
+      hsl(var(--md-surface-container-high)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer-bg 1.6s linear infinite;
+  }
+}
+
+@keyframes shimmer-bg {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.drag-region {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Material Symbols */
+.msym {
+  font-family: 'Material Symbols Rounded';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings:
+    'FILL' 1,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+}
+.msym-outline {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+}

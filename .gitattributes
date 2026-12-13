@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.woff2 binary
+*.exe binary
+*.zip binary
+*.jar binary
+package-lock.json -text

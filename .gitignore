@@ -1,0 +1,15 @@
+node_modules
+dist
+out
+release
+src-tauri/target
+src-tauri/gen
+legacy-electron/**/node_modules
+*.log
+.env
+.env.local
+package.electron.json.bak
+.DS_Store
+*.tsbuildinfo
+rel_err.txt
+*.bak

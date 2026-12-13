@@ -1,0 +1,6 @@
+[target.x86_64-pc-windows-gnu]
+linker = "E:/cm-tools/mingw/mingw64/bin/gcc.exe"
+ar = "E:/cm-tools/mingw/mingw64/bin/ar.exe"
+
+[build]
+incremental = true
