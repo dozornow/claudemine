@@ -186,55 +186,99 @@
         padding: 14px;
         box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.9);
       }
-      .preview-inner {
+      .shot {
+        display: block;
+        width: 100%;
+        height: auto;
         border-radius: 14px;
         border: 1px solid var(--line);
         background: var(--bg2);
-        padding: 26px;
+      }
+      .gallery {
         display: grid;
-        gap: 16px;
-        grid-template-columns: 200px 1fr;
-        text-align: left;
-        min-height: 340px;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       }
-      .side {
-        border-right: 1px solid var(--line);
-        padding-right: 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
+      .shot-card {
+        position: relative;
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--card);
+        cursor: zoom-in;
+        transition: transform 0.18s ease, border-color 0.18s ease;
+      }
+      .shot-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(217, 119, 87, 0.5);
+      }
+      .shot-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        object-position: top center;
+      }
+      .shot-card figcaption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 28px 16px 12px;
         font-size: 13.5px;
-        color: var(--muted);
-      }
-      .side .item {
-        padding: 9px 12px;
-        border-radius: 10px;
-      }
-      .side .item.active {
-        background: rgba(217, 119, 87, 0.14);
         color: var(--text);
-        border: 1px solid rgba(217, 119, 87, 0.3);
+        background: linear-gradient(180deg, transparent, rgba(10, 12, 15, 0.92));
       }
-      .pane h3 {
-        margin: 0 0 6px;
-        font-size: 22px;
+      .shot-card.wide {
+        grid-column: 1 / -1;
       }
-      .pane p {
+      .shot-card.wide img {
+        aspect-ratio: 1296 / 500;
+      }
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: none;
+        place-items: center;
+        padding: 32px;
+        background: rgba(6, 8, 10, 0.86);
+        backdrop-filter: blur(6px);
+      }
+      .lightbox.open {
+        display: grid;
+      }
+      .lightbox img {
+        max-width: min(1400px, 96vw);
+        max-height: 86vh;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.95);
+      }
+      .lightbox .cap {
+        margin-top: 14px;
         color: var(--muted);
-        margin: 0 0 18px;
+        font-size: 14px;
+        text-align: center;
       }
-      .pane .play {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        background: var(--coral);
-        color: #17110d;
-        font-weight: 700;
-        padding: 12px 30px;
-        border-radius: 999px;
+      .lb-close {
+        position: absolute;
+        top: 22px;
+        right: 26px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--text);
+        font-size: 22px;
+        line-height: 1;
+        cursor: pointer;
       }
       section {
         padding: 64px 0;
+        scroll-margin-top: 72px;
       }
       h2 {
         font-size: clamp(26px, 3.4vw, 36px);
@@ -313,14 +357,14 @@
         text-decoration: none;
       }
       @media (max-width: 720px) {
-        .preview-inner {
-          grid-template-columns: 1fr;
-        }
-        .side {
-          display: none;
-        }
         .nav a.lnk {
           display: none;
+        }
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+        .shot-card.wide img {
+          aspect-ratio: 16 / 10;
         }
       }
     </style>
@@ -337,6 +381,7 @@
           CLAUDEMINE
         </div>
         <nav>
+          <a class="lnk" href="#screens">Скриншоты</a>
           <a class="lnk" href="#features">Возможности</a>
           <a class="lnk" href="#download">Скачать</a>
           <a class="lnk" href="https://github.com/dozornow/claudemine" target="_blank" rel="noopener">GitHub</a>
@@ -362,21 +407,13 @@
         <div class="hero-note" id="verline">Устанавливается в папку пользователя, без прав администратора.</div>
 
         <div class="preview">
-          <div class="preview-inner">
-            <aside class="side">
-              <div class="item active">🏠 Главная</div>
-              <div class="item">⬇ Установка</div>
-              <div class="item">📦 Мои сборки</div>
-              <div class="item">🧩 Моды и сборки</div>
-              <div class="item">🌐 Совместная игра</div>
-              <div class="item">⚡ Оптимизация ПК</div>
-            </aside>
-            <div class="pane">
-              <h3>Добро пожаловать, игрок</h3>
-              <p>Minecraft 26.3 · Fabric · Готово к запуску</p>
-              <span class="play">▶ Играть</span>
-            </div>
-          </div>
+          <img
+            class="shot"
+            src="screens/dashboard.png"
+            alt="Главный экран CLAUDEMINE"
+            width="1296"
+            height="904"
+          />
         </div>
       </section>
 
@@ -417,6 +454,53 @@
         </div>
       </section>
 
+      <section id="screens" class="wrap">
+        <h2>Как это выглядит</h2>
+        <p class="sub">Настоящие скриншоты приложения — сняты прямо из лаунчера, без макетов и рендеров.</p>
+        <div class="gallery">
+          <figure class="shot-card wide">
+            <img src="screens/builds.png" alt="Экран «Мои сборки»" loading="lazy" width="1296" height="904" />
+            <figcaption>Мои сборки — профили с модами, памятью и быстрым запуском</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screens/mods-presets.png" alt="Готовые сборки" loading="lazy" width="1296" height="904" />
+            <figcaption>Готовые сборки, включая «Комфортную красивую игру»</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screens/mods-search.png" alt="Поиск модов" loading="lazy" width="1296" height="904" />
+            <figcaption>Поиск и установка модов через Modrinth</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screens/install.png" alt="Экран установки" loading="lazy" width="1296" height="904" />
+            <figcaption>Установка Minecraft: Vanilla, Fabric, Forge и другие</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screens/lan.png" alt="Совместная игра" loading="lazy" width="1296" height="904" />
+            <figcaption>Совместная игра: LAN-миры и защищённый туннель</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screens/optimizer.png" alt="Оптимизация ПК" loading="lazy" width="1296" height="904" />
+            <figcaption>Оптимизация ПК: анализ железа и подбор настроек</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screens/logs.png" alt="Логи и вылеты" loading="lazy" width="1296" height="904" />
+            <figcaption>Логи и разбор вылетов с подсказками</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screens/profile.png" alt="Аккаунты" loading="lazy" width="1296" height="904" />
+            <figcaption>Аккаунты Microsoft и офлайн-профили</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screens/settings.png" alt="Настройки" loading="lazy" width="1296" height="904" />
+            <figcaption>Настройки: темы, память, загрузки, уведомления</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="screens/settings-gray.png" alt="Серая тема" loading="lazy" width="1296" height="904" />
+            <figcaption>Серая (графитовая) тема</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section id="download" class="wrap">
         <div class="download">
           <h2>Скачать CLAUDEMINE</h2>
@@ -435,6 +519,14 @@
         </div>
       </section>
     </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
+      <button class="lb-close" id="lbClose" aria-label="Закрыть">×</button>
+      <div>
+        <img id="lbImg" src="" alt="" />
+        <div class="cap" id="lbCap"></div>
+      </div>
+    </div>
 
     <footer>
       <div class="wrap">
@@ -455,6 +547,37 @@
       document.querySelectorAll('#s').forEach(function (el) {
         el.innerHTML = starburst()
       })
+
+      // Screenshot lightbox
+      ;(function () {
+        var lb = document.getElementById('lightbox')
+        var img = document.getElementById('lbImg')
+        var cap = document.getElementById('lbCap')
+        function open(card) {
+          var im = card.querySelector('img')
+          var fc = card.querySelector('figcaption')
+          img.src = im.getAttribute('src')
+          img.alt = im.getAttribute('alt') || ''
+          cap.textContent = fc ? fc.textContent : ''
+          lb.classList.add('open')
+        }
+        function close() {
+          lb.classList.remove('open')
+          img.removeAttribute('src')
+        }
+        document.querySelectorAll('.shot-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            open(card)
+          })
+        })
+        document.getElementById('lbClose').addEventListener('click', close)
+        lb.addEventListener('click', function (e) {
+          if (e.target === lb) close()
+        })
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') close()
+        })
+      })()
 
       // Show the latest release version, if the API is reachable.
       fetch('https://api.github.com/repos/dozornow/claudemine/releases/latest')
