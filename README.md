@@ -1,5 +1,10 @@
 # CLAUDEMINE
 
+[![Release](https://img.shields.io/github/v/release/dozornow/claudemine?label=release)](https://github.com/dozornow/claudemine/releases/latest)
+[![Website](https://img.shields.io/badge/website-claudemine-d97757)](https://dozornow.github.io/claudemine/)
+
+**Скачать:** [последний релиз](https://github.com/dozornow/claudemine/releases/latest) · **Сайт:** https://dozornow.github.io/claudemine/
+
 Персональный Minecraft-лаунчер для двух игроков: интерфейс в стиле **Material 3
 Expressive**, реальная установка игры, менеджер модов (Modrinth), готовые сборки,
 совместная игра по LAN/интернету и оптимизация ПК.
